@@ -91,7 +91,8 @@ launch switch to a tile provider with a free account tier (for example MapTiler 
 ## Scanning a Companion
 
 Each Companion’s QR code points to the Herd Around the World website:
-`https://companions.theherdstudio.com/c/<number>?k=<code>` (for example `/c/07?k=KCVT`). It opens
+`HTTPS://COMPANIONS.THEHERDSTUDIO.COM/C/<number>/<code>` (for example `/C/07/KCVT`; all capitals so the
+printed squares come out bigger; the older `/c/07?k=KCVT` form still works). It opens
 for anyone with a phone camera, and the app reads the same codes (the older
 `…/herd-around-the-world?c=07&k=KCVT` and `#/c/07` forms still work). Share links are
 `https://companions.theherdstudio.com/#/c/<number>`.
@@ -104,7 +105,7 @@ Fira Sans, Baloo 2 and Shadows Into Light Two, all under the SIL Open Font Licen
 ## Find codes (stops fake finds)
 
 Logging a find needs the Companion's secret 4-letter code. It's hidden in the QR code on their
-bottom (`https://companions.theherdstudio.com/c/07?k=KCVT`) and printed small under their number, for when the
+bottom (`HTTPS://COMPANIONS.THEHERDSTUDIO.COM/C/07/KCVT`) and printed small next to their number, for when the
 camera won't scan. Typing a number alone only shows the Companion's page.
 
 List every code and QR address for printing labels (keep this list private):

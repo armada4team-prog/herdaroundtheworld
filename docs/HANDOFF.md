@@ -24,7 +24,7 @@ currently **waiting to be found** at the studio, with zero stops: the owner rese
 ## 2. The parts and how they connect
 
 ```
- QR label ──► companions.theherdstudio.com/c/<n>?k=<code>
+ QR label ──► HTTPS://COMPANIONS.THEHERDSTUDIO.COM/C/<n>/<CODE>
                      │
         ┌────────────┴─────────────┐
    Website (static JS)       Flutter app (Android, iPhone)
