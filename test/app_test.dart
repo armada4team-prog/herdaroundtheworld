@@ -17,6 +17,10 @@ void main() {
     expect(codeFromScan('https://companions.theherdstudio.com/c/07?k=KCVT'), 'KCVT');
     expect(AppModel.numberFromScan('https://companions.theherdstudio.com/c/07?k=KCVT'), '07');
     expect(AppModel.numberFromScan('https://companions.theherdstudio.com/#/c/12'), '12');
+    expect(AppModel.numberFromScan('HTTPS://COMPANIONS.THEHERDSTUDIO.COM/C/7/KCVT'), '7');
+    expect(codeFromScan('HTTPS://COMPANIONS.THEHERDSTUDIO.COM/C/7/KCVT'), 'KCVT');
+    expect(codeFromScan('https://companions.theherdstudio.com/c/7/kcvt'), 'KCVT');
+    expect(codeFromScan('https://companions.theherdstudio.com/c/7'), isNull);
     expect(AppModel.numberFromScan('07'), '07');
     expect(AppModel.numberFromScan('hello'), isNull);
     expect(AppModel.cleanNumber('007'), '7');
@@ -86,7 +90,7 @@ void main() {
     expect(c.stops.length, stopsBefore + 1);
     expect(codeFromScan(qrAddressFor('07')), code);
     expect(AppModel.numberFromScan(qrAddressFor('07')), '07');
-    expect(qrAddressFor('07'), startsWith('https://companions.theherdstudio.com/c/07?k='));
+    expect(qrAddressFor('07'), startsWith('HTTPS://COMPANIONS.THEHERDSTUDIO.COM/C/07/'));
   });
 
   test('guessing codes pauses after 5 wrong tries', () {

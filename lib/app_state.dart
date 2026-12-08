@@ -1426,12 +1426,13 @@ class AppModel extends ChangeNotifier {
     return trimmed.isEmpty ? (digits.isEmpty ? '' : '0') : trimmed;
   }
 
-  /// Reads a scanned QR code ("https://companions.theherdstudio.com/c/07?k=KX4P", or the
+  /// Reads a scanned QR code ("HTTPS://COMPANIONS.THEHERDSTUDIO.COM/C/07/KX4P",
+  /// "https://companions.theherdstudio.com/c/07?k=KX4P", or the
   /// ".../herd-around-the-world?c=07&k=KX4P" and "#/c/07" forms) or a typed number ("07").
   static String? numberFromScan(String payload) {
     final query = RegExp(r'[?&#]c=(\d+)').firstMatch(payload);
     if (query != null) return query.group(1);
-    final match = RegExp(r'/c/(\d+)').firstMatch(payload);
+    final match = RegExp(r'/c/(\d+)', caseSensitive: false).firstMatch(payload);
     if (match != null) return match.group(1);
     final digits = payload.replaceAll(RegExp(r'\D'), '');
     return (digits.isEmpty || digits.length > 4) ? null : digits;

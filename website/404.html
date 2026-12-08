@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Herd Around the World · The Herd</title>
 <script>
-  // Static hosts show this page for addresses they don't have, like the QR link /c/07?k=CODE.
+  // Static hosts show this page for addresses they don't have, like the QR links /c/07?k=CODE and
+  // the shorter /C/07/CODE printed on the Companions (any letter case).
   // Send it to the website's own Companion page: index.html#/c/07?k=CODE (works from any folder).
   (function () {
     var path = location.pathname;
-    var m = path.match(/^(.*?)\/c\/(\d+)\/?$/);
+    var m = path.match(/^(.*?)\/c\/(\d+)(?:\/([A-Za-z0-9]+))?\/?$/i);
     var base = m ? m[1] : path.replace(/\/[^/]*$/, '');
-    var hash = m ? '#/c/' + m[2] + location.search : '#/';
+    var hash = m ? '#/c/' + m[2] + (m[3] ? '?k=' + m[3].toUpperCase() : location.search) : '#/';
     location.replace(base + '/index.html' + hash);
   })();
 </script>

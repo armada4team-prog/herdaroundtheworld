@@ -12,10 +12,10 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="css/site.css">
 <script>
-  // A QR link like /c/07?k=CODE that landed here: turn it into #/c/07?k=CODE.
+  // A QR link like /c/07?k=CODE or /C/07/CODE that landed here: turn it into #/c/07?k=CODE.
   (function () {
-    var m = location.pathname.match(/^(.*?)\/c\/(\d+)\/?$/);
-    if (m && !location.hash) location.replace(m[1] + '/index.html#/c/' + m[2] + location.search);
+    var m = location.pathname.match(/^(.*?)\/c\/(\d+)(?:\/([A-Za-z0-9]+))?\/?$/i);
+    if (m && !location.hash) location.replace(m[1] + '/index.html#/c/' + m[2] + (m[3] ? '?k=' + m[3].toUpperCase() : location.search));
   })();
 </script>
 </head>
